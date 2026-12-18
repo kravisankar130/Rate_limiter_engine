@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+rate-limiter:
+  strategy: token-bucket
+  failure-mode: fail-open
+  default-capacity: 20
+  default-refill-tokens: 20
+  default-window-seconds: 60
+  idle-ttl-seconds: 300
+  eviction-interval-seconds: 60
